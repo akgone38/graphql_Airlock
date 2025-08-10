@@ -1,0 +1,77 @@
+type Mutation {
+  "Creates a new listing"
+  createListing(input: CreateListingInput!): CreateListingResponse!
+}
+input CreateListingInput {
+  "The listing's title"
+  title: String!
+  "The listing's description"
+  description: String!
+  "The number of beds available"
+  numOfBeds: Int!
+  "The cost per night"
+  costPerNight: Float!
+  "Indicates whether listing is closed for bookings (on hiatus)"
+  closedForBookings: Boolean
+  "The Listing's amenities"
+  amenities: [ID!]!
+}
+type CreateListingResponse {
+  "Similar to HTTP status code, represents the status of the mutation"
+  code: Int!
+  "Indicates whether the mutation was successful"
+  success: Boolean!
+  "Human-readable message for the UI"
+  message: String!
+  "The newly created listing"
+  listing: Listing
+}
+input CreatePlanetInput {
+  "The planet's name"
+  name: String!
+  "The total estimated mass of the planet (in kg)"
+  mass: Int
+}
+type CreatePlanetResponse {
+  "Similar to HTTP status code, represents the status of the mutation"
+  code: Int!
+  "Indicates whether the mutation was successful"
+  success: Boolean!
+  "Human-readable message for the UI"
+  message: String!
+  "The newly created planet"
+  planet: Planet
+}
+
+"Astronomical information for a single planet."
+type Planet {
+  "The ID for the planet"
+  id: ID!
+  "The planet's name"
+  name: String!
+  "The total estimated mass of the planet (in kg)"
+  mass: Int
+}
+
+type Query {
+  "Get all featured listings"
+  featuredListings: [Listing!]!
+  "Get a single listing by ID"
+  listing(id: ID!): Listing
+}
+
+type Listing {
+  id: ID!
+  title: String!
+  description: String!
+  numOfBeds: Int!
+  costPerNight: Float!
+  closedForBookings: Boolean
+  amenities: [Amenity!]!
+}
+
+type Amenity {
+  id: ID!
+  name: String!
+  category: String!
+}
